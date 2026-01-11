@@ -1,0 +1,80 @@
+# ========================================
+# 개발 환경 설정 (Development)
+# ========================================
+# 개발 서버에서 사용하는 설정입니다.
+# 실제 데이터베이스에 연결합니다.
+#
+# 실행 방법:
+# java -jar api.jar --spring.profiles.active=dev
+#
+# 주의사항:
+# - 데이터베이스 접속 정보는 환경변수로 주입하는 것을 권장합니다.
+# - 민감한 정보(비밀번호 등)는 별도 설정으로 관리하세요.
+
+spring:
+  # ========================================
+  # 데이터소스 설정
+  # ========================================
+  datasource:
+    # MySQL 예시 (필요에 따라 PostgreSQL 등으로 변경)
+    url: ${DB_URL:jdbc:mysql://localhost:3306/dev_db?useSSL=false&serverTimezone=Asia/Seoul&characterEncoding=UTF-8}
+    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+    username: ${DB_USERNAME:dev_user}
+    password: ${DB_PASSWORD:dev_password}
+    
+    # 커넥션 풀 설정 (HikariCP)
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000      # 5분
+      max-lifetime: 1800000     # 30분
+      connection-timeout: 30000 # 30초
+      
+  # ========================================
+  # JPA 설정
+  # ========================================
+  jpa:
+    hibernate:
+      # update: 엔티티 변경사항만 반영 (개발 환경용)
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        # MySQL 방언
+        dialect: org.hibernate.dialect.MySQLDialect
+        
+  # ========================================
+  # SQL 초기화 설정
+  # ========================================
+  sql:
+    init:
+      mode: never  # 수동 스키마 관리
+
+# ========================================
+# 서버 설정
+# ========================================
+server:
+  port: 8080
+
+# ========================================
+# 로깅 설정 (개발용)
+# ========================================
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
+    # SQL 로깅 (성능 모니터링용)
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+  file:
+    name: logs/application-dev.log
+    
+# ========================================
+# Actuator 설정
+# ========================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics, env

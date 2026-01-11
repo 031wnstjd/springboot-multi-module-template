@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+========================================
+사용자 MyBatis 매퍼 XML
+========================================
+
+UserMapper 인터페이스의 SQL 구현을 정의합니다.
+
+주요 기능:
+- 사용자 CRUD 작업
+- 동적 쿼리 지원
+
+테이블 구조:
+- id: BIGINT, AUTO_INCREMENT, PRIMARY KEY
+- email: VARCHAR(100), UNIQUE, NOT NULL
+- name: VARCHAR(50), NOT NULL
+- password: VARCHAR(255), NOT NULL
+- status: VARCHAR(20), NOT NULL (ACTIVE, INACTIVE, DELETED)
+- created_at: DATETIME, NOT NULL
+- updated_at: DATETIME, NOT NULL
+-->
+<mapper namespace="com.example.infrastructure.persistence.mybatis.user.UserMapper">
+
+    <!-- ========================================
+         ResultMap 정의
+         ========================================
+         데이터베이스 컬럼과 Java 객체 필드 매핑 -->
+    <resultMap id="userResultMap" type="com.example.domain.user.entity.User">
+        <id property="id" column="id"/>
+        <result property="email" column="email"/>
+        <result property="name" column="name"/>
+        <result property="password" column="password"/>
+        <result property="status" column="status"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+
+    <!-- ========================================
+         공통 SQL 조각
+         ======================================== -->
+    
+    <!-- 기본 컬럼 목록 -->
+    <sql id="baseColumns">
+        id, email, name, password, status, created_at, updated_at
+    </sql>
+
+    <!-- ========================================
+         조회 쿼리
+         ======================================== -->
+
+    <!-- ID로 사용자 조회 -->
+    <select id="findById" resultMap="userResultMap">
+        SELECT <include refid="baseColumns"/>
+        FROM users
+        WHERE id = #{id}
+    </select>
+
+    <!-- 이메일로 사용자 조회 -->
+    <select id="findByEmail" resultMap="userResultMap">
+        SELECT <include refid="baseColumns"/>
+        FROM users
+        WHERE email = #{email}
+    </select>
+
+    <!-- 모든 사용자 조회 -->
+    <select id="findAll" resultMap="userResultMap">
+        SELECT <include refid="baseColumns"/>
+        FROM users
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 상태별 사용자 조회 -->
+    <select id="findByStatus" resultMap="userResultMap">
+        SELECT <include refid="baseColumns"/>
+        FROM users
+        WHERE status = #{status}
+        ORDER BY created_at DESC
+    </select>
+
+    <!-- 이메일 존재 여부 확인 -->
+    <select id="countByEmail" resultType="int">
+        SELECT COUNT(*)
+        FROM users
+        WHERE email = #{email}
+    </select>
+
+    <!-- ID 존재 여부 확인 -->
+    <select id="countById" resultType="int">
+        SELECT COUNT(*)
+        FROM users
+        WHERE id = #{id}
+    </select>
+
+    <!-- ========================================
+         명령 쿼리
+         ======================================== -->
+
+    <!-- 사용자 등록 -->
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO users (email, name, password, status, created_at, updated_at)
+        VALUES (
+            #{email},
+            #{name},
+            #{password},
+            #{status},
+            NOW(),
+            NOW()
+        )
+    </insert>
+
+    <!-- 사용자 정보 수정 -->
+    <update id="update">
+        UPDATE users
+        SET
+            name = #{name},
+            password = #{password},
+            status = #{status},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <!-- 사용자 삭제 -->
+    <delete id="deleteById">
+        DELETE FROM users
+        WHERE id = #{id}
+    </delete>
+
+</mapper>

@@ -1,0 +1,55 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.5/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+> Task :domain:clean
+> Task :clean
+> Task :application:clean
+> Task :api:clean
+> Task :infrastructure:clean
+> Task :support:clean
+> Task :application:processResources NO-SOURCE
+> Task :compileJava NO-SOURCE
+> Task :domain:processResources NO-SOURCE
+> Task :application:check
+> Task :domain:check
+> Task :processResources NO-SOURCE
+> Task :classes UP-TO-DATE
+> Task :infrastructure:processResources
+> Task :api:processResources
+> Task :infrastructure:check
+> Task :api:check
+> Task :support:compileJava FROM-CACHE
+> Task :support:processResources NO-SOURCE
+> Task :support:classes UP-TO-DATE
+> Task :jar
+> Task :assemble
+> Task :check
+> Task :build
+> Task :support:jar
+> Task :support:assemble
+> Task :support:check
+> Task :support:build
+> Task :domain:compileJava
+> Task :domain:classes
+> Task :domain:jar
+> Task :domain:assemble
+> Task :domain:build
+> Task :application:compileJava
+> Task :application:classes
+> Task :application:jar
+> Task :application:assemble
+> Task :application:build
+> Task :infrastructure:compileJava
+> Task :infrastructure:classes
+> Task :infrastructure:jar
+> Task :infrastructure:assemble
+> Task :infrastructure:build
+> Task :api:compileJava
+> Task :api:classes
+> Task :api:resolveMainClassName
+> Task :api:bootJar
+> Task :api:jar
+> Task :api:assemble
+> Task :api:build
+
+BUILD SUCCESSFUL in 26s
+21 actionable tasks: 20 executed, 1 from cache

@@ -1,0 +1,80 @@
+# ========================================
+# 공통 애플리케이션 설정
+# ========================================
+# 이 파일은 모든 환경에서 공통으로 적용되는 설정입니다.
+# 환경별 설정은 application-{profile}.yml에서 오버라이드됩니다.
+
+spring:
+  application:
+    name: springboot-template
+    
+  # ========================================
+  # 프로파일 설정
+  # ========================================
+  # 기본 프로파일: local
+  # 실행 시 --spring.profiles.active=dev 또는 prod로 변경 가능
+  profiles:
+    active: local
+    
+  # ========================================
+  # Jackson JSON 설정
+  # ========================================
+  jackson:
+    # 날짜 포맷
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Seoul
+    # 직렬화 설정
+    serialization:
+      # 비어있는 bean 직렬화 실패 방지
+      fail-on-empty-beans: false
+      # 날짜를 타임스탬프가 아닌 문자열로 직렬화
+      write-dates-as-timestamps: false
+    # 역직렬화 설정
+    deserialization:
+      # 알 수 없는 프로퍼티 무시
+      fail-on-unknown-properties: false
+
+# ========================================
+# 서버 설정
+# ========================================
+server:
+  port: 8080
+  servlet:
+    context-path: /
+  # 에러 응답에 메시지 포함
+  error:
+    include-message: always
+    include-binding-errors: always
+
+# ========================================
+# 영속성 설정 (JPA/MyBatis 선택)
+# ========================================
+# jpa: JPA + QueryDSL 사용 (기본값)
+# mybatis: MyBatis 사용
+persistence:
+  type: jpa
+
+# ========================================
+# 로깅 설정
+# ========================================
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
+    # SQL 로깅 (개발 시에만 활성화 권장)
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# ========================================
+# Actuator 설정 (모니터링)
+# ========================================
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info, metrics
+  endpoint:
+    health:
+      show-details: always

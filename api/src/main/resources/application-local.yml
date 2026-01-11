@@ -1,0 +1,67 @@
+# ========================================
+# 로컬 환경 설정 (Local)
+# ========================================
+# 개발자 로컬 PC에서 사용하는 설정입니다.
+# H2 인메모리 데이터베이스를 사용합니다.
+#
+# 실행 방법:
+# ./gradlew :api:bootRun --args='--spring.profiles.active=local'
+
+spring:
+  # ========================================
+  # 데이터소스 설정 (H2 인메모리)
+  # ========================================
+  datasource:
+    # H2 인메모리 데이터베이스
+    # 애플리케이션 재시작 시 데이터 초기화됨
+    url: jdbc:h2:mem:localdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+    
+  # ========================================
+  # H2 콘솔 설정
+  # ========================================
+  # http://localhost:8080/h2-console 에서 접속 가능
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false  # 로컬 접속만 허용
+        
+  # ========================================
+  # JPA 설정
+  # ========================================
+  jpa:
+    hibernate:
+      # create-drop: 시작 시 테이블 생성, 종료 시 삭제
+      ddl-auto: create-drop
+    show-sql: true
+    properties:
+      hibernate:
+        # SQL 포맷팅
+        format_sql: true
+        # 통계 정보 출력
+        generate_statistics: false
+        
+  # ========================================
+  # SQL 초기화 설정
+  # ========================================
+  sql:
+    init:
+      # 스키마 및 데이터 초기화 모드
+      mode: embedded  # 인메모리 DB에서만 동작
+
+# ========================================
+# 로깅 설정 (로컬용)
+# ========================================
+logging:
+  level:
+    root: INFO
+    com.example: DEBUG
+    # SQL 로깅 활성화
+    org.hibernate.SQL: DEBUG
+    org.hibernate.orm.jdbc.bind: TRACE
+    # MyBatis 로깅 (MyBatis 사용 시)
+    com.example.infrastructure.persistence.mybatis: DEBUG
